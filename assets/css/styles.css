@@ -300,15 +300,21 @@ body::after {
 .tf-popover__code .c-num { color: var(--violet); }
 @media (max-width: 760px) { .tf-popover { display: none; } }
 
-@media (max-width: 760px) {
-  .arch__map { display: flex; flex-direction: column; gap: 12px; height: auto; }
-  .arch-canvas, .arch-vpc { display: none; }
+/* Below 1100px the diagram is re-laid out as a tall, narrow map: three columns (--mc) by row (--mr). */
+@media (max-width: 1099px) {
+  .arch__map { max-width: 480px; margin: 0 auto; height: calc(var(--rows) * 140px + 20px); }
+  .arch-vpc, .arch__hint { display: none; }
   .arch-node {
-    position: static; transform: none !important; width: auto;
-    flex-direction: row; justify-content: flex-start; text-align: left; gap: 14px;
-    opacity: 1 !important;
+    left: calc(50% + (var(--mc) - 1) * 34%);
+    top: calc(var(--mr) * 140px + 56px);
+    width: 27%; max-width: 104px; padding: 10px 6px;
   }
-  .arch-node__icon { margin-bottom: 0; }
+  .arch-node strong { font-size: 0.8rem; }
+  .arch-node__sub { font-size: 0.66rem; }
+}
+@media (max-width: 360px) {
+  .arch-node strong { font-size: 0.72rem; }
+  .arch-node__sub { font-size: 0.62rem; }
 }
 
 /* ============================================================

@@ -13,7 +13,7 @@ assets/js/
   main.js               Nav, contact form (validation, submit, honeypot), footer year.
   scroll.js             Lenis smooth scroll + GSAP/ScrollTrigger choreography.
   hero-network.js       Canvas node network behind the hero. Mouse-reactive, pauses off-screen.
-  architecture.js       AWS diagram that assembles on scroll, with data pulses along the edges.
+  architecture.js       AWS diagram that assembles on scroll, with data pulses along the edges. Below 1100px it re-lays out as a tall, narrow map with the same connections.
   terraform.js          Hover a diagram component to reveal the Terraform that provisions it.
 assets/aws/             Service icons used in the diagram.
 assets/favicon.svg      Favicon.

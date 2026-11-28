@@ -92,20 +92,6 @@
 
     registerSections();
 
-    // Scroll-built architecture: pin the diagram and scrub its assembly.
-    if (window.archDiagram && document.querySelector(".arch__map")) {
-      window.archDiagram.takeControl();
-      ScrollTrigger.create({
-        trigger: ".arch",
-        start: "top 16%",
-        end: "+=1200",
-        pin: ".arch",
-        scrub: 0.4,
-        onUpdate: function (self) { window.archDiagram.setProgress(self.progress); },
-        onRefresh: function () { window.archDiagram.resize(); }
-      });
-    }
-
     // ONE tasteful pin: hold the Why heading while its points assemble.
     if (document.querySelector(".why .section-head")) {
       gsap.timeline({
@@ -184,6 +170,21 @@
     }
 
     return function () {}; // gsap.matchMedia auto-reverts tweens created here
+  });
+
+  // Full diagram (>= 1100px): pin it and scrub its assembly. Narrower screens get grouped cards instead.
+  mm.add("(min-width: 1100px)", function () {
+    if (!window.archDiagram || !document.querySelector(".arch__map")) return;
+    window.archDiagram.takeControl();
+    ScrollTrigger.create({
+      trigger: ".arch",
+      start: "top 16%",
+      end: "+=1200",
+      pin: ".arch",
+      scrub: 0.4,
+      onUpdate: function (self) { window.archDiagram.setProgress(self.progress); },
+      onRefresh: function () { window.archDiagram.resize(); }
+    });
   });
 
   // Mobile: lighter - reveals only, no parallax / pin / magnetic.

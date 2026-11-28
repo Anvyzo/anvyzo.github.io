@@ -82,8 +82,6 @@
   var progress = 0, controlled = false, visible = false, building = false;
   var pulses = [], spawnAcc = 0, last = 0, raf = 0, running = false;
 
-  function isDesktop() { return window.matchMedia("(min-width: 760px)").matches; }
-
   function layout() {
     var r = map.getBoundingClientRect();
     W = r.width; H = r.height;
@@ -165,7 +163,6 @@
   }
 
   function render() {
-    if (!isDesktop()) { ctx.clearRect(0, 0, W, H); return; }
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < EDGES.length; i++) drawEdge(EDGES[i]);
     drawPulses();
