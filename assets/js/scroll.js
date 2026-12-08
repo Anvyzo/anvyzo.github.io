@@ -182,6 +182,7 @@
       end: "+=1200",
       pin: ".arch",
       scrub: 0.4,
+      refreshPriority: 1, // created after the triggers below it, so measure its pin spacing first
       onUpdate: function (self) { window.archDiagram.setProgress(self.progress); },
       onRefresh: function () { window.archDiagram.resize(); }
     });
